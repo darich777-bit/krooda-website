@@ -3,48 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Krooda Digital Library รวม E-book และเครื่องมือ AI สำหรับครูไทย">
-  <title>Krooda Digital Library</title>
+  <meta name="description" content="ครูดาเวิร์กชีต รวมใบงานอนุบาล สื่อการสอน ปกวิชาการ และ eBook พร้อมใช้สำหรับครูไทย">
+  <meta name="theme-color" content="#10243e">
+  <title>ครูดาเวิร์กชีต | สื่ออนุบาลและ eBook พร้อมใช้</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <b>Krooda Digital</b>
-      <a href="#starter">แพ็ก 179 บาท</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="ครูดาเวิร์กชีต หน้าแรก"><span class="brand-mark">คด</span><span>ครูดาเวิร์กชีต</span></a>
+      <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav">เมนู</button>
+      <nav id="mainNav" aria-label="เมนูหลัก">
+        <a href="#vip">กลุ่ม VIP</a><a href="#catalog">eBook</a><a href="#benefits">จุดเด่น</a>
+        <a class="nav-cta" href="https://m.me/kroodaworksheet" target="_blank" rel="noopener">ทัก Messenger</a>
+      </nav>
     </div>
   </header>
-  <main>
+
+  <main id="top">
     <section class="hero">
-      <div class="container">
-        <span>คู่มือ AI สำหรับครู</span>
-        <h1>ลดเวลาทำงานครูด้วย AI</h1>
-        <p>รวม E-book พร้อม Prompt สำหรับแผนการสอน ใบงาน ข้อสอบ และเอกสาร</p>
-        <a class="btn" href="#starter">ดูแพ็กแนะนำ</a>
+      <div class="hero-copy">
+        <p class="eyebrow">คลังสื่อและความรู้สำหรับครูไทย</p>
+        <h1>เตรียมงานไวขึ้น<br><span>มีเวลาให้เด็กมากขึ้น</span></h1>
+        <p class="hero-lead">รวมใบงานอนุบาล สื่อแก้ไขได้ ปกวิชาการ และ eBook ที่อธิบายเป็นขั้นตอน พร้อมนำไปใช้กับงานสอน งานวิชาการ และการสร้างรายได้</p>
+        <div class="hero-actions"><a class="button primary" href="#catalog">เลือกดูสินค้า</a><a class="button secondary" href="https://m.me/kroodaworksheet" target="_blank" rel="noopener">สอบถามครูดา</a></div>
+        <div class="trust-row"><span>✓ ไฟล์ดิจิทัลพร้อมใช้</span><span>✓ ดูรายละเอียดก่อนซื้อ</span><span>✓ ดูแลผ่าน Messenger</span></div>
+      </div>
+      <div class="hero-visual" aria-label="สินค้าแนะนำ">
+        <div class="hero-card blue"><small>คลังสื่ออนุบาล</small><b>VIP 11,000+</b><span>ไฟล์พร้อมใช้</span></div>
+        <div class="hero-card orange"><small>คู่มือสำหรับครู</small><b>AI 3 เล่ม</b><span>ChatGPT • Gemini • Claude</span></div>
       </div>
     </section>
-    <section id="starter">
-      <div class="container">
-        <h2>AI Starter Pack สำหรับครู</h2>
-        <div class="grid">
-          <article><div class="cover c1">300 PROMPT</div><h3>300 Prompt AI สำหรับครู</h3></article>
-          <article><div class="cover c2">ChatGPT</div><h3>ChatGPT คู่ใจครู</h3></article>
-          <article><div class="cover c3">AI ช่วยงานครู</div><h3>AI ช่วยงานครู</h3></article>
-        </div>
-        <div class="offer">
-          <del>597 บาท</del><strong>179 บาท</strong><a class="btn" href="#products">ซื้อทั้งชุด</a>
-        </div>
+
+    <section class="vip-section" id="vip">
+      <div class="section-heading"><div><p class="eyebrow">แพ็กยอดนิยม</p><h2>เลือก VIP ให้เหมาะกับงานของคุณ</h2></div><p>ตั้งแต่ใช้สอนในห้องเรียน ไปจนถึงสิทธิ์ขายต่อเชิงพาณิชย์</p></div>
+      <div class="vip-grid" id="vipGrid"></div>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <div class="section-heading"><div><p class="eyebrow">KROODA DIGITAL LIBRARY</p><h2>eBook อ่านง่าย ทำตามได้จริง</h2></div><p>ค้นหาและกรองตามหัวข้อที่สนใจได้ทันที</p></div>
+      <div class="filters">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="ค้นหา eBook หรือหัวข้อ..." aria-label="ค้นหาสินค้า"></label>
+        <div class="chips" id="categoryFilters" aria-label="กรองหมวดหมู่"></div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty" id="emptyState" hidden>ไม่พบสินค้าที่ค้นหา ลองใช้คำอื่นหรือเลือก “ทั้งหมด”</p>
+    </section>
+
+    <section class="benefits" id="benefits">
+      <div><p class="eyebrow">ทำไมครูเลือกเรา</p><h2>เนื้อหาพร้อมใช้<br>ช่วยลดงานที่ซ้ำซ้อน</h2></div>
+      <div class="benefit-grid">
+        <article><b>01</b><h3>ประหยัดเวลา</h3><p>เลือกไฟล์หรือคู่มือที่ตรงกับงาน แล้วนำไปปรับใช้ได้ทันที</p></article>
+        <article><b>02</b><h3>ภาษาไทย เข้าใจง่าย</h3><p>อธิบายเป็นขั้นตอน เหมาะทั้งมือใหม่และคนที่อยากต่อยอด</p></article>
+        <article><b>03</b><h3>สอบถามได้ก่อนซื้อ</h3><p>ทัก Messenger เพื่อให้ครูดาช่วยแนะนำชุดที่เหมาะกับคุณ</p></article>
       </div>
     </section>
-    <section id="products">
-      <div class="container">
-        <h2>E-book ทั้งหมด</h2>
-        <input id="search" type="search" placeholder="ค้นหาหนังสือ..." aria-label="ค้นหาหนังสือ">
-        <div id="productGrid" class="grid"></div>
-      </div>
-    </section>
+
+    <section class="final-cta"><p class="eyebrow">ยังเลือกไม่ถูกใช่ไหม?</p><h2>บอกระดับชั้นหรืองานที่ต้องการ<br>ครูดาช่วยแนะนำให้ได้ค่ะ</h2><a class="button light" href="https://m.me/kroodaworksheet" target="_blank" rel="noopener">ส่งข้อความหาเรา</a></section>
   </main>
-  <footer>© 2026 Krooda Digital Library</footer>
+
+  <footer><div><b>ครูดาเวิร์กชีต</b><p>รวมใบงานอนุบาลและสื่อดิจิทัลเพื่อครูไทย</p></div><div class="footer-links"><a href="https://www.facebook.com/kroodaworksheet" target="_blank" rel="noopener">Facebook</a><a href="https://m.me/kroodaworksheet" target="_blank" rel="noopener">Messenger</a></div><small>© 2026 รวมใบงานอนุบาล by ครูดา</small></footer>
+
   <script src="js/app.js"></script>
 </body>
 </html>
