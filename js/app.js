@@ -50,11 +50,12 @@ let selectedCategory = "ทั้งหมด";
 function productCard(product){
   const items = product.contents.map(item => `<li>${item}</li>`).join("");
   const ref = encodeURIComponent(product.title);
+  const pdfNote = product.category !== "VIP" ? `<div class="pdf-note"><strong>ไฟล์ที่ได้รับ</strong><span>เป็นไฟล์ PDF ไม่ใช่หนังสือรูปเล่ม สามารถเปิดอ่านได้ทุกอุปกรณ์ และไม่มีอัปเดต</span></div>` : "";
   return `<article class="product-card ${product.featured ? "featured" : ""}">
     <div class="cover ${product.contain ? "contain" : ""}"><img src="${product.image}" alt="ปก ${product.title}" loading="lazy"></div>
     <div class="product-body"><span class="category">${product.category}</span><h3>${product.title}</h3><p class="product-tagline">${product.tagline}</p><p class="product-description">${product.description}</p>
     <div class="sales-detail"><strong>เหมาะสำหรับใคร</strong><p>${product.forWho}</p></div><div class="sales-detail outcome"><strong>ซื้อแล้วช่วยอะไร</strong><p>${product.outcome}</p></div>
-    <details class="toc"><summary>ดูสิ่งที่จะได้รับ / หัวข้อภายใน</summary><ul>${items}</ul></details>
+    ${pdfNote}<details class="toc"><summary>ดูสิ่งที่จะได้รับ / หัวข้อภายใน</summary><ul>${items}</ul></details>
     <div class="product-bottom"><b>${product.price}</b><a href="${messenger}?ref=${ref}" target="_blank" rel="noopener" aria-label="สนใจซื้อ ${product.title}">สนใจซื้อ <span>→</span></a></div></div>
   </article>`;
 }
